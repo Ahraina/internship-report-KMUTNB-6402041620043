@@ -1,0 +1,208 @@
+:root{--bg:#0b1020;--fg:#e8ecf6;--muted:#a7b0c4;--card:#121834;--accent:#7aa2ff;--ring:0 8px 30px rgba(0,0,0,.35)}[data-theme='light']{--bg:#f6f7fb;--fg:#0d1220;--muted:#5d6478;--card:#fff;--accent:#3b66ff}*{box-sizing:border-box} html,body,#root{height:100%} body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif}.container{width:min(1100px,92%);margin-inline:auto}.section{padding:92px 0}.section.alt{background:color-mix(in oklab, var(--card) 25%, transparent)}h1,h2,h3{margin:0 0 10px}p{margin:0 0 10px}.navbar{position:sticky;top:0;z-index:50;background:color-mix(in oklab, var(--card) 86%, transparent);backdrop-filter: blur(10px);box-shadow:var(--ring)}.navbar .inner{display:flex;align-items:center;justify-content:space-between;padding:10px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brand img{height:28px}.menu{display:flex;gap:12px;align-items:center}.menu a{color:var(--fg);text-decoration:none;padding:10px 12px;border-radius:10px}.menu a:hover,.menu a.active{background: color-mix(in oklab, var(--accent) 22%, transparent)}.theme{border:1px solid color-mix(in oklab, var(--fg) 15%, transparent);background:transparent;color:var(--fg);border-radius:10px;padding:8px;cursor:pointer}.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}.badge{display:inline-block;background: color-mix(in oklab, var(--accent) 22%, transparent);padding:8px 12px;border-radius:12px;margin:10px 0}.card{background:var(--card);border-radius:16px;box-shadow:var(--ring);padding:16px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}@media (max-width:900px){.hero,.grid-3,.grid-2{grid-template-columns:1fr}}.accordion{display:grid;gap:12px}.accordion details{border:1px solid color-mix(in oklab, var(--fg) 10%, transparent);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--ring)}.accordion summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700}.accordion summary::-webkit-details-marker{display:none}.month-body{padding:0 16px 16px}.week{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:12px;border-radius:12px;background:color-mix(in oklab, var(--card) 60%, transparent);margin-top:10px}.week img{width:100%;height:110px;object-fit:cover;border-radius:10px;background:#222}.week h4{margin:0 0 4px}.footer{padding:20px 0;border-top:1px solid color-mix(in oklab, var(--fg) 10%, transparent);color:var(--muted)}.toTop{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:999px;border:0;background:var(--accent);color:#fff;display:none}.toTop.show{display:block}
+/* hero แบบการ์ดซ้ายเล็ก ขวากว้าง */
+.hero-slim {
+  display: grid;
+  grid-template-columns: 320px 1fr; /* ซ้าย 320px, ขวาอัตโนมัติ */
+  gap: 28px;
+  align-items: start;
+}
+.idcard { max-width: 320px; }
+.idcard .id-photo {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  object-fit: cover;
+  box-shadow: var(--ring);
+}
+@media (max-width: 900px) {
+  .hero-slim { grid-template-columns: 1fr; }
+  .idcard { max-width: 100%; }
+}
+/* เลย์เอาต์ 2 คอลัมน์: ซ้ายสรุป | ขวาการ์ด */
+.hero-two{
+  display:grid;
+  grid-template-columns: 1fr 1.35fr; /* ปรับสัดส่วนขวาให้กว้างกว่าหน่อย */
+  gap:32px;
+  align-items:flex-start;
+}
+
+/* การ์ดฝั่งขวา = รูปซ้าย + ข้อมูลขวา */
+.idcard-row{
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+  padding:18px;
+}
+
+.id-photo{
+  flex:0 0 220px;           /* ความกว้างรูปคงที่ */
+  width:220px;
+  height:300px;
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow: var(--ring);
+}
+
+.id-info{
+  flex:1;
+  min-width:0;              /* กันข้อความล้น */
+}
+
+@media (max-width: 900px){
+  .hero-two{ grid-template-columns: 1fr; }
+  .idcard-row{ flex-direction:column; }
+  .id-photo{ width:100%; height:auto; }
+}
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+/* === Interactive Timeline (replace all) === */
+.timeline-wrap{
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 12px 22px;
+}
+
+.timeline-list{
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 180px;
+  gap: 24px;
+
+  width: max-content;   /* สำคัญมาก */
+  min-width: 100%;
+
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
+}
+
+.timeline-bar{
+  position: absolute;
+  top: 55px;
+
+  left: 90px;           /* เริ่มตรงกลางเดือนแรก */
+  width: calc(180px * 10); /* จำนวนเดือน */
+  
+  height: 2px;
+  background: rgba(255,255,255,.18);
+}
+
+.tl-item{
+  position: relative;
+  padding-top: 62px;       /* ที่วาง label ด้านบน */
+  padding-bottom: 0;       /* ตัด padding ล่าง กันเกิดสกรอลล์แนวตั้ง */
+  min-height: 110px;       /* ความสูงพอให้จุดกับเส้นอยู่ได้ */
+}
+
+.tl-dot{
+  width: 14px; height: 14px; border-radius: 50%;
+  background: linear-gradient(180deg,#5ea0ff,#7bd4ff);
+  border: 2px solid rgba(255,255,255,.85);
+  position: absolute; top: calc(50% - 7px); left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px rgba(94,160,255,.15);
+}
+.tl-dot:focus{ outline: 2px solid #ffd76b; outline-offset: 3px; }
+
+.tl-label{
+  position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%);
+  text-align: center; white-space: nowrap;
+}
+.tl-month{ font-weight: 700; font-size: 16px; }
+.tl-year{ font-size: 12px; opacity: .7; }
+
+/* tooltip ลอย 'ใต้' เส้น ไม่ดัน layout */
+.tl-tip{
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);                     /* ใต้ item */
+  transform: translateX(-50%) translateY(6px);
+  min-width: 240px; max-width: 320px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(4px);
+  padding: 12px 14px; border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(0,0,0,.25);
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s, transform .15s;
+  z-index: 5;
+}
+.tl-tip.show{ opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.tl-tip-head{ font-weight: 800; margin-bottom: 6px; }
+.tl-tip-list{ margin: 0; padding-left: 18px; line-height: 1.55; }
+
+.tl-spacer{ position: absolute; width: 1px; background: transparent; }
+.tl-spacer.up{  top: calc(50% - 24px); height: 24px; left: 50%; }
+.tl-spacer.down{ bottom: calc(50% - 24px); height: 24px; left: 50%; }
+
+/* Responsive */
+@media (max-width: 920px){
+  .timeline-list{ grid-auto-columns: 160px; gap: 22px; }
+  .tl-tip{ min-width: 200px; }
+}
+/* === MonthAccordion: Week image fixed-size === */
+.month-accordion .week-card img.week-image {
+  width: 100% !important;
+  height: 200px !important;     /* ความสูงเท่ากันทุกสัปดาห์ */
+  object-fit: cover !important; /* ครอบภาพ ไม่ยืด */
+  border-radius: 14px;
+  margin-bottom: 10px;
+  display: block;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.month-accordion .week-card img.week-image:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(94,160,255,0.25);
+}
+
+/* ช่วยจัดเลย์เอาต์ให้แน่น */
+.month-accordion .weeks.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 16px;
+}
+@media (max-width: 900px){
+  .month-accordion .weeks.grid-2 { grid-template-columns: 1fr; }
+}
+/* === ปรับขนาดข้อความ Section บันทึกการปฏิบัติงาน === */
+#log h2 {
+  font-size: 1.8rem;        /* ขยายหัวข้อหลัก */
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+#log p {
+  font-size: 1.05rem;       /* เพิ่มขนาดข้อความคำอธิบาย */
+  line-height: 1.7;
+}
+
+#log summary {
+  font-size: 1.15rem;       /* ปรับขนาดหัวเดือน (มิถุนายน, กรกฎาคม ฯลฯ) */
+  font-weight: 700;
+}
+
+#log summary:hover {
+  color: #5ea0ff;           /* เพิ่มสีตอน hover ให้ดู interactive */
+  cursor: pointer;
+}
+
+/* เพิ่มระยะห่างด้านบนของ section */
+#log.section.alt {
+  padding-top: 60px;
+}
+#log .week-card {
+  font-size: 1rem; /* ขนาดเนื้อหาในแต่ละสัปดาห์ */
+  line-height: 1.6;
+}
+
+#log .week-card h4 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
